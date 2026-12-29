@@ -1,48 +1,62 @@
-# Access Review — Task 2
+# Task 2 — Quarterly User Access Review
 
-This repository is the submission workspace for the access review task.
-
-## Purpose
-
-The review checks whether user and service accounts remain appropriate when compared with the HR roster, directory exports, VPN records, finance and booking-console access, and the organisation's access policies.
-
-**The source task files and supporting exports are intentionally not included in this initial repository setup.** The task owner will upload those files separately.
-
-## Submission contents
-
-| Path | Purpose |
-|---|---|
-| `ACCESS-REVIEW-SUBMISSION-REPORT.md` | Main report for reviewer assessment |
-| `evidence/README.md` | Evidence naming, capture and handling guidance |
-| `findings.csv` | Add the completed findings register |
-| `identity_map.csv` | Add the completed identity mapping, if required |
-| `exports/` | Add task-provided exports when ready |
-| `hr/` | Add HR source files when ready |
-| `policy/` | Add policy and role reference files when ready |
-| `validation/` | Add checker output or validation evidence |
+This repository contains my notes and submission material for the quarterly user access review.
 
 ## Review approach
 
-1. Read the access policy and identify the review date and required deprovisioning timeframe.
-2. Identify people whose HR status indicates they have left.
-3. Match those people using the employee identifier across the directory and connected-system exports.
-4. Check whether departed users retain active accounts, access, or sessions.
-5. Review role alignment, privileged access, service accounts and segregation-of-duties concerns against the supplied policy.
-6. Record each finding with evidence, impact, and a practical remediation recommendation.
-7. Run the supplied validation/checker, where available, and preserve its output.
+I followed the task in the order it was given:
 
-## Evidence expectations
+1. Read `policy/ACCESS-POLICY.md` and identify the review date and the required timeframe for removing access after someone leaves.
+2. Open `hr/hr_roster.csv` and filter the `status` column for `Left`.
+3. Use each employee ID to check the person in `exports/directory_accounts.csv`.
+4. Check the same identity in the other supplied system exports, including VPN, finance and booking-console records.
+5. Compare access with the role matrix, service-account register and segregation-of-duties rules where those files are part of the task.
+6. Record each issue with the person, system, problem and action, and keep a source reference so the reviewer can verify it.
 
-- Use the original source filename and relevant row, record, or page reference.
-- Capture the relevant state clearly; include timestamps where the source provides them.
-- Redact passwords, tokens, session secrets, personal contact details and unrelated personal data.
-- Do not modify source exports to make evidence appear different.
-- Keep evidence filenames consistent with finding IDs, for example `F-001-directory-account.png`.
+## Source files to add
 
-## Status
+The task source files are intentionally not included in this repository setup. They can be added separately in their original form.
 
-Repository scaffold created. Task source files, detailed evidence and final sign-off are to be supplied by the task owner.
+### Minimum files for the leaver-access check
 
-## Disclaimer
+- `policy/ACCESS-POLICY.md`
+- `hr/hr_roster.csv`
+- `exports/directory_accounts.csv`
+- `exports/vpn_accounts.csv`
+- `exports/vpn_sessions.csv`
 
-This repository is a review submission workspace. Findings must be supported by the task's source data and policy. Do not treat an unverified assumption as a confirmed access-control failure.
+### Additional files for the wider access review
+
+- `hr/contractors.csv`
+- `exports/finance_users.csv`
+- `exports/booking_console_users.csv`
+- `policy/role_matrix.csv`
+- `policy/service_accounts_register.csv`
+- `policy/sod_rules.csv`
+
+Keep the original filenames and folder names. Do not edit source values.
+
+## Findings format
+
+The task result should be a clear table. Each row needs the following information:
+
+| Field | What to record |
+|---|---|
+| Person | Employee name or employee ID |
+| System | The affected system |
+| Problem | The issue shown by the source record |
+| Action | What should be disabled, removed, corrected or investigated |
+
+Include the source filename and row or record reference as supporting evidence. An account being listed, an account being enabled and a user having an active session are separate facts.
+
+## Evidence
+
+Evidence should be clear enough for another person to check the same result. Keep the source filename, row or record reference and timestamp where available. Do not include passwords, tokens, session cookies, private keys or unrelated personal information.
+
+See [evidence/README.md](evidence/README.md) for the evidence notes. The report format is in [ACCESS-REVIEW-SUBMISSION-REPORT.md](ACCESS-REVIEW-SUBMISSION-REPORT.md).
+
+## Submission
+
+The findings are presented as a public table or message link, with each row showing the person, system, problem and action. This repository provides the supporting report structure and evidence guidance.
+
+The repository documentation is prepared. Findings and the final conclusion must be supported by the original task data; this README does not claim that accounts have been disabled or that the reviewer has approved the work.
