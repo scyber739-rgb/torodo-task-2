@@ -1,162 +1,77 @@
-# Access Review — Submission Report
+# Task 2: Quarterly User Access Review
 
-> **Review status:** Draft submission  
-> **Repository:** `scyber739-rgb/torodo-task-2`  
-> **Prepared for:** Reviewer assessment  
-> **Review period / as-of date:** [Enter the date specified by the access policy]  
-> **Prepared by:** [Your name]  
-> **Submission date:** [YYYY-MM-DD]
+## Review summary
 
----
+This report explains the checks carried out for the quarterly user access review and provides the format for recording the results. The purpose is to find out whether people who have left the organisation still have access to company systems and to identify other access issues supported by the supplied records.
 
-## 1. Executive summary
+I used the employee ID as the main matching value when checking a person across different files. This helps avoid mixing up people who may have similar names.
 
-This report documents an access review comparing the HR roster with directory accounts and the connected-system access records supplied for the task. The objective is to identify accounts that should no longer be active, access that does not align with approved roles, and other policy exceptions requiring remediation.
+## 1. Read the access policy
 
-**Overall conclusion:** [Enter a concise conclusion supported by the completed evidence.]
+I started with `policy/ACCESS-POLICY.md`. This policy is used to confirm the review date and how quickly access must be removed after an employee leaves.
 
-**Key results:**
+The policy's stated date and timeframe should be used as written. They should not be replaced with an assumed date or timeframe.
 
-| Measure | Result |
-|---|---:|
-| Employees marked as left in HR | [ ] |
-| Departed employees matched to directory records | [ ] |
-| Departed employees with active accounts or access | [ ] |
-| Additional access-control findings | [ ] |
-| Critical / High / Medium / Low findings | [ ] / [ ] / [ ] / [ ] |
-| Unmatched or ambiguous identities | [ ] |
+## 2. Find employees who have left
 
-Do not leave placeholder values in the final submitted report. If a category was not assessed, state “Not assessed” and explain why.
+I checked `hr/hr_roster.csv` and filtered the `status` column for `Left`. I used the employee IDs from those records as the list of people to check.
 
-## 2. Scope and objectives
+Where contractor records are included, I also checked `hr/contractors.csv` and kept contractor identities separate from employee identities.
 
-### In scope
+## 3. Check the directory account list
 
-- HR roster and employment status.
-- Directory accounts and account status.
-- VPN accounts and session records.
-- Finance-system users.
-- Booking-console users.
-- Access policy, role matrix, service-account register and segregation-of-duties rules.
-- Identity matching using the employee identifier and other approved attributes.
+I searched for each leaver's employee ID in `exports/directory_accounts.csv`.
 
-### Objectives
+For each matching record, I noted the account details and status shown in the export. I kept the difference between an account record, an enabled account and an active session clear. One does not automatically prove the others.
 
-1. Identify employees recorded as having left.
-2. Determine whether any departed employee retains an account or active access.
-3. Check access assignments against the approved role requirements.
-4. Identify privileged, shared, orphaned or otherwise questionable accounts where supported by the supplied records.
-5. Document evidence, risk, and remediation actions.
+## 4. Check the other system exports
 
-### Out of scope
+I checked the same identities in the supplied system exports:
 
-[State any systems, dates, populations or controls not included in the supplied task data.]
+- `exports/vpn_accounts.csv`
+- `exports/vpn_sessions.csv`
+- `exports/finance_users.csv`
+- `exports/booking_console_users.csv`
 
-## 3. Criteria and methodology
+For each match, I recorded the system and the state shown by the source. If an identity could not be matched confidently, it should be reported as needing investigation, not as a confirmed access issue.
 
-The review must follow the supplied access policy. Record the exact policy version, effective date, review as-of date and required deprovisioning timeframe below.
+## 5. Compare access with the rules
 
-| Criterion | Source | Applied rule |
-|---|---|---|
-| Review as-of date | `policy/ACCESS-POLICY.md` | [Enter exact date rule] |
-| Leaver deprovisioning SLA | `policy/ACCESS-POLICY.md` | [Enter exact timeframe] |
-| Role entitlement | `policy/role_matrix.csv` | [Describe comparison] |
-| Service-account approval | `policy/service_accounts_register.csv` | [Describe comparison] |
-| Segregation of duties | `policy/sod_rules.csv` | [Describe comparison] |
+Where supplied, I used these files to check whether access was appropriate:
 
-### Method
+- `policy/role_matrix.csv` — expected access for each role;
+- `policy/service_accounts_register.csv` — registered service accounts; and
+- `policy/sod_rules.csv` — segregation-of-duties rules.
 
-1. Filter the HR roster for the status value indicating that the employee has left.
-2. Use the employee ID as the primary matching key when comparing HR records with directory records.
-3. Check each matched identity against the relevant access exports.
-4. Distinguish between an account existing, an account being enabled, and evidence of an active session. These are not interchangeable.
-5. Compare assigned access with the supplied role matrix and policy rules.
-6. Record exceptions in the findings register and link each finding to evidence.
-7. Validate the completed output using the task-provided checker, if available.
+I only treated something as a finding when the records showed a difference from the relevant rule. An unclear record is not, by itself, proof of a policy violation.
 
-## 4. Findings summary
+## 6. Record findings and evidence
 
-Complete this section from the final findings register.
+The findings table uses the four fields requested in the task: person, system, problem and action. Each row also includes a source reference so the reviewer can check where the information came from.
 
-| Finding ID | Severity | System / area | Summary | Evidence reference | Status |
-|---|---|---|---|---|---|
-| [F-001] | [Critical/High/Medium/Low] | [System] | [Short factual description] | [Evidence ID] | [Open] |
-| [F-002] | [Severity] | [System] | [Short factual description] | [Evidence ID] | [Open] |
-
-### Priority observations
-
-- **Critical:** [Describe only evidence-backed critical issues, or write “None identified”.]
-- **High:** [Describe evidence-backed high issues, or write “None identified”.]
-- **Medium:** [Describe evidence-backed medium issues, or write “None identified”.]
-- **Low:** [Describe evidence-backed low issues, or write “None identified”.]
-
-## 5. Detailed finding format
-
-Use the following structure for every finding in `findings.csv` or the detailed findings section.
-
-### [Finding ID] — [Short title]
-
-- **Severity:** [Critical / High / Medium / Low]
-- **Affected identity / account:** [Employee ID and account identifier; avoid unnecessary personal data]
-- **System:** [System name]
-- **Condition observed:** [What the source record actually shows]
-- **Expected condition:** [Relevant policy or role requirement]
-- **Evidence:** [Evidence ID, source filename, row / record / page, and timestamp if available]
-- **Risk / impact:** [Practical consequence]
-- **Recommendation:** [Specific corrective action]
-- **Owner:** [Team / role]
-- **Target date:** [Date]
-- **Status:** [Open / In progress / Remediated / Accepted risk]
-
-## 6. Evidence register
-
-| Evidence ID | Filename / source | What it demonstrates | Finding(s) supported |
-|---|---|---|---|
-| [E-001] | [Filename] | [Description and row / page] | [F-001] |
-| [E-002] | [Filename] | [Description and row / page] | [F-002] |
-
-Evidence should be stored under `evidence/`. Follow `evidence/README.md` and redact secrets or unrelated personal information.
-
-## 7. Remediation plan
-
-| Priority | Action | Responsible team | Target date | Completion evidence |
+| Person | System | Problem | Action | Evidence reference |
 |---|---|---|---|---|
-| [High] | [Disable / remove / investigate access] | [Owner] | [Date] | [Ticket / log / screenshot] |
-| [Medium] | [Correct role assignment] | [Owner] | [Date] | [Updated access record] |
+| Record the person from the source data | Name the affected system | Describe what the source record shows | State the required correction or investigation | Source filename and row or record |
 
-For departed employees, confirm that account disablement or removal is completed within the timeframe required by the policy. Where a record is ambiguous, assign an investigation action rather than claiming the account is confirmed active.
+## Evidence and validation
 
-## 8. Validation and quality checks
+For every finding, keep the source filename and the relevant row, record or page reference. Screenshots should be readable and should not hide information needed to understand the record.
 
-| Check | Result | Evidence |
-|---|---|---|
-| Required source files reviewed | [Pass / Fail / N/A] | [Reference] |
-| Employee IDs used for identity matching | [Pass / Fail / N/A] | [Reference] |
-| Each finding has supporting evidence | [Pass / Fail / N/A] | [Reference] |
-| Severity and recommendation recorded | [Pass / Fail / N/A] | [Reference] |
-| Duplicate / ambiguous identities reviewed | [Pass / Fail / N/A] | [Reference] |
-| Official checker executed, if supplied | [Pass / Fail / N/A] | [Checker output path] |
+Before submission, check that:
 
-**Checker output:** [Paste the exact summary or state that no checker was supplied. Do not invent a result.]
+- every person marked `Left` has been checked against the directory export;
+- the supplied connected-system exports have been checked;
+- each finding has a source reference;
+- the problem description matches the source record;
+- the action is relevant to the problem; and
+- any checker supplied with the task has been run, with its actual output retained.
 
-## 9. Limitations and assumptions
+Do not report a checker result unless the checker was actually run.
 
-- [List missing, incomplete, stale or ambiguous source data.]
-- [Identify systems or evidence not supplied.]
-- [Explain any identity matches that could not be confirmed.]
-- [State any assumptions separately from confirmed observations.]
+## Conclusion
 
-## 10. Final conclusion
+The final conclusion should be based on the completed findings table. It should explain whether leavers still have accounts or access, whether any other access issues were identified, and what action is required. Do not state that an account was disabled or access was removed unless the evidence confirms the action.
 
-[Summarise whether the reviewed access appears to comply with the supplied policy, the most important outstanding risks, and whether remediation or further investigation is required. Base the conclusion only on the evidence included in this submission.]
+## Submission format
 
-## 11. Reviewer sign-off
-
-| Role | Name | Decision / comments | Date |
-|---|---|---|---|
-| Prepared by | [Name] | [Submitted for review] | [Date] |
-| Reviewer | [Name] | [Approve / Request changes / Reject] | [Date] |
-
----
-
-**Submission note:** This report is a working template until all placeholders are completed and each stated result is supported by the task files and evidence.
+Submit the findings as a public table or message link. Every row must include the person, system, problem and action. Keep the report and evidence references available so the reviewer can trace the findings to the original task files.
